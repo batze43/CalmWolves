@@ -17,8 +17,10 @@ public abstract class MobEntityMixin {
 
     @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true)
     void noTargetSheep(Entity distance, CallbackInfo ci){
+        MobEntity instance = (MobEntity) (Object) this;
+        boolean thisIsWolf = instance instanceof WolfEntity;
         boolean targetIsSheep = distance instanceof SheepEntity;
-        if(targetIsSheep){
+        if(targetIsSheep && thisIsWolf){
             ci.cancel();
         }
     }
